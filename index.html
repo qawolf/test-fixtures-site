@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Wolf test form</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
+  label { display: block; margin-bottom: .5rem; font-weight: 600; }
+  input[type=text] { width: 100%; box-sizing: border-box; padding: .75rem; font-size: 1rem; }
+  button { margin-top: 1rem; padding: .75rem 1.25rem; font-size: 1rem; }
+  #result { margin-top: 1.5rem; padding: 1rem; border: 2px solid #2e7d32; border-radius: 6px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>QA Wolf test form</h1>
+<p>A public page for automated tests. It needs no sign-in and stores nothing.</p>
+
+<form id="form" method="get" action="./">
+  <label for="message">Message</label>
+  <input id="message" name="message" type="text" autocomplete="off" required>
+  <button id="submit" type="submit">Submit</button>
+</form>
+
+<div id="result" role="status" hidden>
+  <strong>Form submitted successfully!</strong>
+  <p>Submitted text: <span id="submitted"></span></p>
+</div>
+
+<script>
+  var message = new URLSearchParams(window.location.search).get("message");
+  if (message !== null) {
+    document.getElementById("submitted").textContent = message;
+    document.getElementById("result").hidden = false;
+    document.getElementById("message").value = message;
+  }
+</script>
+</body>
+</html>
